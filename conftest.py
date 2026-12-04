@@ -1,5 +1,6 @@
 import pytest
 
+from data import ORDER_DATA_WITHOUT_COLOR
 from helpers import (
     cancel_order,
     create_courier,
@@ -23,20 +24,6 @@ def registered_courier(courier_data):
 
 
 @pytest.fixture
-def order_data():
-    return {
-        "firstName": "Иван",
-        "lastName": "Петров",
-        "address": "Москва, ул. Ленина, 1",
-        "metroStation": 4,
-        "phone": "+79991234567",
-        "rentTime": 5,
-        "deliveryDate": "2027-01-15",
-        "comment": "Позвоните за час",
-    }
-
-
-@pytest.fixture
 def order_tracks():
     tracks = []
     yield tracks
@@ -45,7 +32,7 @@ def order_tracks():
 
 
 @pytest.fixture
-def created_order(order_data):
-    track = create_order(order_data).json()["track"]
+def created_order():
+    track = create_order(ORDER_DATA_WITHOUT_COLOR).json()["track"]
     yield track
     cancel_order(track)
